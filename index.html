@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرارة — تعلّم 8 لغات بطريقة ممتعة</title>
+<meta name="description" content="شرارة: تعلّم التركية والإنجليزية والألمانية والفرنسية والسويدية والإسبانية والروسية والهولندية بتمارين نطق وإملاء وتحديات يومية، حتى بدون إنترنت.">
+<meta property="og:title" content="شرارة — أشعل لغتك الجديدة"><meta property="og:description" content="25 جزءاً من الحروف للمحادثات المتقدمة. مجاني، ويشتغل بدون إنترنت."><meta property="og:image" content="assets/shot-home.webp"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0f0a22"><link rel="icon" href="app/icons/icon-192.png"><script src="app/config.js"></script>
+<style>
+:root{--bg:#0f0a22;--s1:#1b1438;--line:#3b2d6b;--mute:#c3b8e6;--o:#ff8a3d;--pk:#ee0979}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 560px at 85% -8%,#4b1d70 0%,transparent 62%),radial-gradient(800px 500px at 0% 40%,#1f1650 0%,transparent 60%),var(--bg);color:#eef2ff;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.85}
+a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(15,10,34,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;gap:18px;height:66px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.brand img{width:36px;height:36px;border-radius:10px}
+.nav nav{margin-inline-start:auto;display:flex;gap:20px;font-size:14px;color:var(--mute)}.nav nav a:hover{color:#fff}
+.btn{display:inline-block;background:linear-gradient(135deg,#ffa63d,#ff5a3d 55%,#ee0979);color:#2a0a00;font-weight:800;padding:12px 24px;border-radius:14px;box-shadow:0 4px 0 #9a2d0a;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:none}.btn.big{padding:15px 34px;font-size:18px}.ghost{padding:14px 22px;border:1.5px solid var(--line);border-radius:14px;color:var(--mute);font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.25;font-weight:800}.hero h1 span{background:linear-gradient(135deg,#ffb15c,#ee0979);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:18px;margin:16px 0 26px;max-width:520px}.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}.stats b{display:block;font-size:30px;color:#ffb15c}.stats span{font-size:13px;color:var(--mute)}
+.phones{display:flex;justify-content:center;gap:18px;position:relative;height:540px}
+.phone{width:236px;border-radius:34px;border:7px solid #1c1236;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 60px rgba(238,9,121,.18);background:#120a2b;align-self:flex-start;animation:fl 6s ease-in-out infinite}
+.phone img{display:block;width:100%}.phone.b{margin-top:70px;animation-delay:-3s}@keyframes fl{50%{transform:translateY(-12px)}}
+section{padding:54px 0}h2{font-size:clamp(26px,4vw,38px);text-align:center;font-weight:800;margin-bottom:8px}.sub{text-align:center;color:var(--mute);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:22px}.card i{display:flex;width:42px;height:42px;border-radius:14px;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffa63d,#ee0979);color:#2a0a00;font-style:normal;font-weight:800;margin-bottom:12px}
+.card b{display:block;font-size:17px;margin-bottom:4px}.card p{color:var(--mute);font-size:14px}
+.langs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.langs span{background:var(--s1);border:1px solid var(--line);padding:12px 22px;border-radius:99px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}.steps .card{counter-increment:s}.steps .card::before{content:counter(s);display:block;font-size:44px;font-weight:800;color:#ff8a3d;line-height:1}
+.shots{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}.shots .phone{animation:none}
+.plus{max-width:560px;margin:0 auto;text-align:center;background:linear-gradient(160deg,#2a1150,#1b1438);border:1px solid #6d4fd6;border-radius:26px;padding:30px}
+.plus ul{list-style:none;text-align:start;margin:16px auto 20px;max-width:340px;color:var(--mute)}.plus li::before{content:"✓ ";color:#fbbf24;font-weight:800}.price{font-size:34px;font-weight:800;color:#fbbf24}.price small{font-size:14px;color:var(--mute)}
+details{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px;max-width:760px;margin-inline:auto}summary{cursor:pointer;font-weight:800}details p{color:var(--mute);margin-top:8px}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0;text-align:center;color:var(--mute);font-size:14px}footer a{margin:0 10px;text-decoration:underline}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.stats{justify-content:center}.nav nav{display:none}.phones{height:auto}.phone.b{margin-top:30px}.phone{width:168px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="./"><img src="app/icons/icon-192.png" alt="">شرارة</a><nav><a href="#features">المزايا</a><a href="#langs">اللغات</a><a href="#how">كيف يشتغل</a><a href="#plus">Plus</a><a href="#faq">أسئلة</a></nav><a class="btn" href="app/">افتح التطبيق</a></div></header>
+<main>
+<div class="wrap hero"><div><h1>أشعل <span>لغتك الجديدة</span></h1><p>تعلّم 8 لغات بتمارين استماع ونطق وإملاء وتحديات يومية. من الحروف الأولى حتى المحادثات المتقدمة، ويشتغل حتى بدون إنترنت.</p>
+<div class="cta"><a class="btn big" href="app/">ابدأ مجاناً</a><a class="ghost" href="#how">كيف يشتغل؟</a></div>
+<div class="stats"><div><b>8</b><span>لغات</span></div><div><b>25</b><span>جزءاً متدرجاً</span></div><div><b>+400</b><span>كلمة وعبارة لكل لغة</span></div></div></div>
+<div class="phones"><div class="phone"><img src="assets/shot-home.webp" alt="الشاشة الرئيسية في تطبيق شرارة"></div><div class="phone b"><img src="assets/shot-lesson.webp" alt="تمرين الصور في شرارة"></div></div></div>
+<section id="features"><div class="wrap"><h2>لماذا شرارة؟</h2><p class="sub">تصميم أنيق لكل الأعمار، وتعلّم بطريقة عملية.</p><div class="grid">
+<div class="card"><i>1</i><b>تمارين متنوعة</b><p>استماع، إملاء بلوحة مفاتيح داخلية، ترتيب كلمات، ونطق بالمايك.</p></div>
+<div class="card"><i>2</i><b>مراجعة ذكية</b><p>تكرار متباعد بيذكّرك بالكلمة قبل ما تنساها.</p></div>
+<div class="card"><i>3</i><b>تحدّي النار</b><p>نقاط وسلسلة أيام ومهام يومية وصندوق مكافآت.</p></div>
+<div class="card"><i>4</i><b>بدون إنترنت</b><p>ثبّته على موبايلك وتعلّم بأي مكان.</p></div>
+<div class="card"><i>5</i><b>25 جزءاً</b><p>حروف وصوتيات، عائلة وأكل وسفر وعمل، ثم جمل ومحادثات.</p></div>
+<div class="card"><i>6</i><b>لكل الأعمار</b><p>شخصيات متنوعة تشبه كل متعلّم، ومظهر عصري.</p></div>
+<div class="card"><i>7</i><b>أصوات واضحة</b><p>نطق بكل لغة مع تحكّم بالسرعة وفحص لأصوات جهازك.</p></div>
+<div class="card"><i>8</i><b>خصوصيتك أولاً</b><p>تقدمك على جهازك، والحساب اختياري.</p></div></div></div></section>
+<section id="langs"><div class="wrap"><h2>8 لغات بين إيدك</h2><p class="sub">وكلها بشرح عربي من أول حرف.</p><div class="langs"><span>🇹🇷 التركية</span><span>🇬🇧 الإنجليزية</span><span>🇩🇪 الألمانية</span><span>🇫🇷 الفرنسية</span><span>🇸🇪 السويدية</span><span>🇪🇸 الإسبانية</span><span>🇷🇺 الروسية</span><span>🇳🇱 الهولندية</span></div></div></section>
+<section id="how"><div class="wrap"><h2>كيف يشتغل؟</h2><p class="sub">ثلاث خطوات وبتبلش.</p><div class="steps">
+<div class="card"><b>اختر لغتك وهدفك</b><p>حدّد كم تحب تتعلم كل يوم، أو اعمل اختباراً قصيراً لتحديد مستواك.</p></div>
+<div class="card"><b>تعلّم خطوة خطوة</b><p>كل جزء 5 مراحل، وكويز قصير لتفتح الجزء التالي.</p></div>
+<div class="card"><b>حافظ على شرارتك</b><p>مهام اليوم والتحدّيات والمراجعة الذكية بتخلّيك مستمر.</p></div></div>
+<div class="shots" style="margin-top:36px"><div class="phone"><img src="assets/shot-dict.webp" alt="تمرين الإملاء بلوحة مفاتيح داخلية" loading="lazy"></div><div class="phone"><img src="assets/shot-me.webp" alt="الملف الشخصي والإنجازات" loading="lazy"></div></div></div></section>
+<section id="plus"><div class="wrap"><h2>شرارة Plus</h2><p class="sub">للي بدو يروح أبعد. (قريباً)</p><div class="plus"><div class="price">1$ <small>/ شهر</small> &nbsp;·&nbsp; 10$ <small>/ سنة</small></div><ul><li>قلوب غير محدودة</li><li>بدون إعلانات</li><li>مراجعة أخطائك بجلسة مخصصة</li><li>إحصائيات مفصلة وثيمات إضافية</li><li>تحكّم بسرعة النطق وحماية السلسلة</li></ul><a class="btn" href="app/">جرّب النسخة المجانية</a></div></div></section>
+<section id="faq"><div class="wrap"><h2>أسئلة شائعة</h2><p class="sub"></p>
+<details><summary>هل التطبيق مجاني؟</summary><p>نعم، الأساسيات مجانية. Plus اختياري ويفتح مزايا إضافية.</p></details>
+<details><summary>هل يشتغل بدون إنترنت؟</summary><p>نعم، بعد أول فتح. ثبّته على شاشتك الرئيسية لتجربة أفضل.</p></details>
+<details><summary>كيف أثبّته على موبايلي؟</summary><p>أندرويد: قائمة المتصفح ثم «تثبيت التطبيق». آيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p></details>
+<details><summary>هل يناسب المبتدئين؟</summary><p>طبعاً، يبدأ من الحروف والأصوات ثم يتدرج حتى المحادثات.</p></details>
+<details><summary>ماذا عن بياناتي؟</summary><p>تقدمك محفوظ على جهازك، والحساب اختياري. التفاصيل في <a href="privacy.html" style="text-decoration:underline">سياسة الخصوصية</a>.</p></details>
+<details><summary>لاحظت خطأ بترجمة، شو أعمل؟</summary><p>اضغط زر العلم ⚑ أثناء التمرين وأبلغ عنه، ونصلحه بالتحديث القادم.</p></details></div></section>
+</main>
+<footer><div class="wrap"><p><a class="btn" href="app/">ابدأ التعلّم الآن</a></p><p style="margin-top:18px"><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a id="em" href="#">تواصل معنا</a></p><p style="margin-top:10px">© <span id="yr"></span> شرارة</p></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();const e=(window.CFG||{}).EMAIL;const a=document.getElementById('em');if(e){a.href='mailto:'+e}else{a.style.display='none'}</script>
+</body></html>
