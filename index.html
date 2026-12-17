@@ -1161,7 +1161,7 @@ async function cacheAudio() {
   const k = L.c.slice(0, 2);
   const urls = []; for (let p = 0; p < READY; p++) urls.push(`audio/${k}-${p + 1}.pack`);
   let ok = 0, i = 0;
-  const worker = async () => { while (i < urls.length) { const u = urls[i++]; try { const r = await fetch(u); if (r.ok) ok++; } catch (e) {} if (i % 60 === 0) toast(`تحميل الأصوات... ${i}/${urls.length}`); } };
+  const worker = async () => { while (i < urls.length) { const u = urls[i++]; try { const r = await (u.endsWith('.pack') ? fetchPack(u) : fetch(u)); if (r.ok) ok++; } catch (e) {} if (i % 60 === 0) toast(`تحميل الأصوات... ${i}/${urls.length}`); } };
   await Promise.all([worker(), worker(), worker(), worker()]);
   if (!ok) { const u2 = []; for (let p = 0; p < READY; p++) { const it = itemsOf(p); if (it) it.forEach(x => u2.push(`audio/${k}/${x.id}.mp3`)); } urls.length = 0; urls.push(...u2); i = 0; await Promise.all([worker(), worker(), worker(), worker()]); }
   toast(ok ? `تم تحميل أصوات ${L.n} للأوفلاين` : 'ملفات الصوت غير موجودة بجانب التطبيق بعد.');
@@ -1585,9 +1585,11 @@ function sfx(k) {
 function toggleSfx() { S.sfx = S.sfx === false; save(); applyTheme(); if (S.sfx) sfx('pair'); }
 const aAvail = {};   /* false فقط إذا فشل الصوت المولّد فعلاً */
 const aMap = {}, aLoad = {};   /* aMap['de-26'] = {id: blobUrl} من ملفات .pack */
+/* بعض ملفات .pack انرفعت داخل audio/audio */
+function fetchPack(u) { return fetch(u).then(r => r.ok ? r : fetch(u.replace('audio/', 'audio/audio/'))); }
 function loadPack(k, p) {
   const key = k + '-' + p; if (aMap[key] || aLoad[key]) return;
-  aLoad[key] = fetch(`audio/${key}.pack`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
+  aLoad[key] = fetchPack(`audio/${key}.pack`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
     const n = new DataView(buf).getUint32(0), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), base = 4 + n, m = {};
     for (const id in h) m[id] = URL.createObjectURL(new Blob([buf.slice(base + h[id][0], base + h[id][0] + h[id][1])], { type: 'audio/mpeg' }));
     aMap[key] = m;
@@ -1596,16 +1598,25 @@ function loadPack(k, p) {
 function audioUrl(k, id) { const m = aMap[k + '-' + id.split('-')[0]]; return (m && m[id]) || `audio/${k}/${id}.mp3`; }
 function probeAudio(code) { loadPack(code.slice(0, 2), 1); }
 function warmAudio() { const k = L.c.slice(0, 2); new Set((IT || []).filter(x => x.id).map(x => x.id.split('-')[0])).forEach(p => loadPack(k, p)); }
+let aSeq = 0, qSeq = 0;   /* لإلغاء أي صوت قديم */
+function stopAudio() {
+  aSeq++;
+  if (window._au) { try { window._au.onerror = null; window._au.pause(); } catch (e) {} }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speakLater(text, ms) { const q = qSeq; setTimeout(() => { if (q === qSeq) speak(text); }, ms); }
 function speak(text, slow) {
+  const seq = ++aSeq;
+  if (window._au) { try { window._au.onerror = null; window._au.pause(); } catch (e) {} }
   const it = (IT || []).find(x => x.t === text), k = L.c.slice(0, 2);
   if (it && it.id) {        /* صوت حقيقي: من ملف .pack أو ملف منفرد، ولا نتحوّل لصوت المتصفح إلا إذا فشل فعلاً */
     const part = it.id.split('-')[0], key = k + '-' + part;
     loadPack(k, part);
     const play = () => {
-      if (window._au) { try { window._au.pause(); } catch (e) {} }
+      if (seq !== aSeq) return;
       const url = audioUrl(k, it.id), a = window._au = new Audio(url); let fell = false;
       a.playbackRate = slow ? 0.65 : (S.plus ? S.speed / 0.85 : 1);
-      const fb = why => { if (!fell) { fell = true; console.warn('audio fallback:', url, why && why.name || why || ''); tts(text, slow); } };
+      const fb = why => { if (!fell && seq === aSeq) { fell = true; console.warn('audio fallback:', url, why && why.name || why || ''); tts(text, slow); } };
       a.onerror = () => fb('error'); a.play().catch(fb);
     };
     if (aMap[key] || !aLoad[key]) play(); else aLoad[key].then(play);   /* إن كان الملف المدموج قيد التحميل ننتظره ثوانٍ قليلة */
@@ -1763,9 +1774,10 @@ function startQuiz() {
   queue = sh(ALL()).slice(0, 10).map((w, k) => ({ t: typeFor(w, Math.random() * 4 | 0), w }));
   total = queue.length; show('lesson'); render();
 }
-function quit() { if ('speechSynthesis' in window) speechSynthesis.cancel(); goMain(); }
+function quit() { qSeq++; stopAudio(); if ('speechSynthesis' in window) speechSynthesis.cancel(); goMain(); }
 
 function render() {
+  qSeq++; stopAudio();
   updCombo(); window._dictActive = false; const q = queue[0], LT = PI === 0; checked = false; sel = null; ans = []; bank = [];
   $('fill').style.width = (done / total * 100) + '%';
   $('hearts').innerHTML = quizMode ? `${done}/${total}` : HEART + ' ' + (isUnl() ? '∞' : S.hearts);
@@ -1827,7 +1839,7 @@ function render() {
     const tryMatch = () => {
       if (a === null || b === null) return;
       if (a.w === b.w) {
-        a.e.classList.add('gone'); b.e.classList.add('gone'); sfx('pair'); { const wt = IT[a.w].t; setTimeout(() => speak(wt), 300); }
+        a.e.classList.add('gone'); b.e.classList.add('gone'); sfx('pair'); { const wt = IT[a.w].t; speakLater(wt, 300); }
         if (--left === 0) setTimeout(() => next(true), 700);
       } else {
         const x = a.e, y = b.e; x.classList.add('no'); y.classList.add('no'); addMiss(a.w); sfx('no');
@@ -1931,7 +1943,7 @@ function check() {
   sfx(ok ? 'ok' : 'no'); if (ok && combo > 0 && combo % 5 === 0) burst(14);
   if (ok && combo === 3) say('3 صح ورا بعض! 🔥'); else if (!ok && Math.random() < 0.5) say(['ولا يهمك، الغلط بيعلّم 💪', 'قريب! جرّب المرة الجاية', 'كل خبير كان مبتدئ 🌱'][Math.floor(Math.random() * 3)]);
   if (!ok) { $('body').classList.add('shake'); $('hearts').classList.add('shake'); setTimeout(() => { $('body').classList.remove('shake'); $('hearts').classList.remove('shake'); }, 450); }
-  if (ok && q.t !== 'dict' && q.t !== 'listen') { const tx = IT[q.w].t; setTimeout(() => speak(tx), 700); }
+  if (ok && q.t !== 'dict' && q.t !== 'listen') { const tx = IT[q.w].t; speakLater(tx, 700); }
 }
 
 function next(ok) {
@@ -1977,6 +1989,7 @@ function win() {
   $('r-icon').textContent = '🔥'; $('r-icon').classList.remove('pop'); void $('r-icon').offsetWidth; $('r-icon').classList.add('pop'); setTimeout(() => burst(36), 250); gemAdd(5); setTimeout(() => say('كسبت 5 💎! كمّل هيك'), 900);
   checkAch(); save(); show('result');
 }
+const _rp = renderPath; renderPath = function () { const r = _rp.apply(this, arguments); try { warmAudio(); } catch (e) {} return r; };
 const _sl = startLesson; startLesson = function () { const r = _sl.apply(this, arguments); try { warmAudio(); } catch (e) {} return r; };
 </script>
 </body>
