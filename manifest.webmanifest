@@ -1,11 +1,15 @@
 {
+ "id": "/sharara-site/",
  "name": "شرارة — Sharara",
  "short_name": "شرارة",
+ "description": "شرارة: تطبيق لتعلّم اللغات خطوة بخطوة، من الحروف والأصوات حتى المستويات المتقدمة، بدروس صوتية وتمارين ممتعة.",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
+ "orientation": "portrait",
+ "categories": ["education"],
  "background_color": "#0f0a22",
  "theme_color": "#0f0a22",
  "icons": [
